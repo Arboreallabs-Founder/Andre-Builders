@@ -177,6 +177,21 @@
     }
     planet.insertAdjacentHTML('beforeend', towers + trees);
 
+    /* Phones: the same buildings as a swipeable row standing on the ground */
+    var strip = map(sky, function (b) {
+      var face = 'repeating-linear-gradient(180deg,' + b.slab + ' 0 4px,transparent 4px 26px),';
+      var body = b.img ? '<img src="' + b.img + '" alt="" loading="lazy" style="position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%">' :
+        (b.roof ? '<span aria-hidden="true" style="position:absolute;left:-8%;right:-8%;bottom:100%;height:' + Math.round(b.w * 0.42) + 'px;background:' + b.roof + ';clip-path:polygon(50% 0,100% 100%,0 100%)"></span>' : '') +
+        '<span aria-hidden="true" style="position:absolute;left:0;top:0;bottom:0;width:72%;background-color:' + b.body + ';background-image:' + face + 'repeating-linear-gradient(90deg,transparent 0 9px,' + b.glass + ' 9px 24px,transparent 24px 31px)"></span>' +
+        '<span aria-hidden="true" style="position:absolute;right:0;top:0;bottom:0;width:28%;background-color:' + b.side + ';background-image:' + face + 'repeating-linear-gradient(90deg,transparent 0 6px,' + b.glass + ' 6px 14px,transparent 14px 20px)"></span>';
+      return '<a class="skm" href="' + href(b.p) + '">' +
+        '<span class="skm-l"><b>' + b.p.name.replace(' by André Builders', '').replace(' Independent Bungalows', ' Bungalows') + '</b><span>' + b.p.place + '</span><span class="mono" style="color:' + b.statusC + '">' + b.status + '</span></span>' +
+        '<span class="skm-b" style="width:' + b.w + 'px;height:' + b.h + 'px;margin-top:' + (b.roof && !b.img ? Math.round(b.w * 0.42) + 8 : 8) + 'px">' + body + '</span></a>';
+    });
+    $('.sky').insertAdjacentHTML('afterbegin', '<div class="mono sky-hint">Swipe to see all ' + sky.length + ' buildings →</div><div class="sky-m">' + strip + '</div>');
+    var sm = $('.sky-m'), lk = sm && sm.children[sel];
+    if (sm && lk && sm.offsetWidth) sm.scrollLeft = lk.offsetLeft - (sm.clientWidth - lk.offsetWidth) / 2;
+
     var card = $('#sel-card');
     function pick(i) {
       var b = sky[i], p = b.p;
