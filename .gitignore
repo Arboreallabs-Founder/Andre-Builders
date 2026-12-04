@@ -1,0 +1,11 @@
+# Source material (kept locally, not part of the website)
+Projects/
+Hero image buildings/
+*.docx
+revised logo*.png
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

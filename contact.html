@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — André Builders, Vasco da Gama, Goa</title>
+<meta name="description" content="Contact André Builders: Flat No. 403, Leena Apartments, Chicalim, Vasco da Gama, Goa 403711. Phone +91 95453 93876.">
+<meta name="theme-color" content="#FAF8F3">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</head>
+<body class="ab" data-page="contact">
+<div class="tape" aria-hidden="true"><i></i></div>
+<div data-nav></div>
+
+<section class="wrap" style="padding-top:70px;padding-bottom:110px;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+  <div style="flex:1 1 720px;min-width:0">
+    <div class="mono" style="color:#6B665C">Contact · founder-led, so you talk to the people building it</div>
+    <form id="enquiry" novalidate style="margin-top:28px;font-size:clamp(24px,2.6vw,40px);line-height:1.9;letter-spacing:-.015em;font-weight:500">
+      <span class="ser" style="font-size:1.2em">Hi Andre,</span><br>
+      I'm
+      <span id="types" role="group" aria-label="I am" style="display:inline-flex;flex-wrap:wrap;gap:8px;vertical-align:middle"></span>
+      and I'd like to talk about <span class="hl" id="c-topic"></span>.
+      My name is <label><span class="sr">Your name</span><input class="blank" id="c-name" type="text" autocomplete="name" required placeholder="your name" style="width:300px"></label>,
+      you can reach me on <label><span class="sr">Phone or WhatsApp</span><input class="blank" id="c-phone" type="tel" autocomplete="tel" placeholder="+91 / +971 / +44…" style="width:340px"></label>
+      or <label><span class="sr">Email</span><input class="blank" id="c-email" type="email" autocomplete="email" placeholder="email" style="width:340px"></label>.
+      <span id="c-ask"></span> <label><span class="sr" id="c-ask-sr"></span><input class="blank" id="c-detail" type="text" style="width:380px"></label>.
+      <br><span class="ser" style="font-size:1.2em">Thanks!</span>
+      <div style="margin-top:36px;display:flex;flex-wrap:wrap;gap:12px"><button type="submit" class="btn btn-n">Send to André Builders →</button><a class="btn btn-o" href="https://walink.me/agyaaf" style="color:#1A1917">Or WhatsApp instead</a></div>
+    </form>
+    <div id="sent" role="status" tabindex="-1" hidden style="margin-top:28px;outline:none">
+      <h1 class="disp" style="margin:0;font-size:clamp(56px,7vw,110px)">Got it. <span class="ser" style="font-weight:400">We’ll call you.</span></h1>
+      <p style="font-size:20px;color:#6B665C;max-width:560px;line-height:1.55">Usually within one working day. Meanwhile, see how Leena Apartments was built, from plot to keys.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-y" href="project.html?p=leena">See Leena Apartments</a><button type="button" id="send-another" class="btn btn-o" style="color:#1A1917">Send another</button></div>
+    </div>
+  </div>
+
+  <aside style="flex:0 1 400px;min-width:280px;border:1.5px solid #1A1917">
+    <img src="assets/img/leena/exterior-side.jpg" alt="Leena Apartments, Chicalim — home of the André Builders office" style="width:100%;height:260px;object-fit:cover;display:block;border-bottom:1.5px solid #1A1917">
+    <div style="display:grid;grid-template-columns:96px minmax(0,1fr);font-size:15px">
+      <span class="mono" style="padding:14px;border-bottom:1px solid rgba(26,25,23,.25);border-right:1px solid rgba(26,25,23,.25);font-size:10px">Call</span><a id="office-phone" href="#" style="padding:14px;border-bottom:1px solid rgba(26,25,23,.25);font-weight:700"></a>
+      <span class="mono" style="padding:14px;border-bottom:1px solid rgba(26,25,23,.25);border-right:1px solid rgba(26,25,23,.25);font-size:10px">WhatsApp</span><a href="https://walink.me/agyaaf" style="padding:14px;border-bottom:1px solid rgba(26,25,23,.25);font-weight:700">Message us →</a>
+      <span class="mono" style="padding:14px;border-bottom:1px solid rgba(26,25,23,.25);border-right:1px solid rgba(26,25,23,.25);font-size:10px">Office</span><span id="office" style="padding:14px;border-bottom:1px solid rgba(26,25,23,.25)"></span>
+      <span class="mono" style="padding:14px;border-right:1px solid rgba(26,25,23,.25);font-size:10px">Hours</span><span style="padding:14px">[Mon–Sat · 10–6 IST]</span>
+    </div>
+    <div style="height:260px;border-top:1.5px solid #1A1917;position:relative;background:#F1EDE4"><iframe id="office-map" title="Map: André Builders office, Leena Apartments, Chicalim" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+  </aside>
+</section>
+
+<div data-footer></div>
+</body>
+</html>
