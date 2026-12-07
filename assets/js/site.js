@@ -13,7 +13,7 @@
     { img: IMG + 'post-location.jpg',         cat: 'Land guide',     read: '4 min', title: 'A beautiful home means nothing if the location doesn’t work', ratio: '1' },
     { img: IMG + 'post-labour-myth.jpg',      cat: 'Our process',    read: '4 min', title: 'The biggest myth: “I’ll save money with a labour contractor”', ratio: '1' },
     { img: IMG + 'site-compacting.jpg',       cat: 'Our process',    read: 'Reel',  title: 'Why does expensive flooring crack within three years?', ratio: '4/5' },
-    { img: IMG + 'signature-villa.jpg',       cat: 'Custom homes',   read: 'Reel',  title: 'Signature Homes: from sketch to keys', ratio: '4/3' },
+    { img: IMG + 'portfolio/shursti.jpg',       cat: 'Custom homes',   read: 'Reel',  title: 'Signature Homes: from sketch to keys', ratio: '4/3' },
     { img: IMG + 'site-levels.jpg',           cat: 'Our process',    read: 'Reel',  title: 'Precision is key: checking levels twice', ratio: '4/5' }
   ];
 
@@ -52,7 +52,7 @@
 
   /* ------------------------------------------------------------ COMPONENTS */
   function nav(active) {
-    var items = [['home', 'Home', 'index.html'], ['about', 'About', 'about.html'], ['projects', 'Projects', 'projects.html'], ['services', 'Services', 'services.html'], ['blog', 'Blog', 'blog.html'], ['contact', 'Contact', 'contact.html']];
+    var items = [['about', 'Our story', 'about.html'], ['projects', 'Projects', 'projects.html'], ['services', 'Services', 'services.html'], ['blog', 'Blog', 'blog.html'], ['contact', 'Contact', 'contact.html']];
     return '' +
       '<header class="nav">' +
         '<div class="wrap mono nav-top"><span>Real estate development &amp; custom homes · Vasco da Gama, Goa</span>' +
@@ -79,7 +79,7 @@
           '<div class="tick" style="margin:64px 0 40px;color:#FAF8F3"></div>' +
           '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:32px;font-size:15px">' +
             '<div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start"><span style="background:#FAF8F3;padding:10px 14px;display:inline-block"><img src="' + IMG + 'logo.png" alt="André Builders logo" style="height:64px;width:auto;display:block"></span><span class="ser" style="font-size:20px;line-height:1.2">Building confidence.<br>Creating value.<br>Homes for generations.</span></div>' +
-            '<div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#F5C42C">Site map</span><a class="fl" href="about.html">About André Builders</a><a class="fl" href="projects.html">Projects</a><a class="fl" href="services.html">Services</a><a class="fl" href="blog.html">Blog</a></div>' +
+            '<div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#F5C42C">Site map</span><a class="fl" href="about.html">Our story</a><a class="fl" href="projects.html">Projects</a><a class="fl" href="services.html">Services</a><a class="fl" href="blog.html">Blog</a></div>' +
             '<div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#F5C42C">Build with us</span><a class="fl" href="services.html#development">Buy a home</a><a class="fl" href="services.html#custom-homes">Build on your plot</a><a class="fl" href="services.html#nri">For NRIs &amp; overseas Goans</a></div>' +
             '<div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#F5C42C">Office</span><span>' + C.address.join('<br>') + '</span><a class="fl" href="tel:' + C.tel + '">' + C.phone + '</a></div>' +
           '</div>' +
@@ -157,7 +157,7 @@
       return '<div style="position:absolute;left:0;top:0;width:0;height:0;transform:rotate(' + b.ang + 'deg);z-index:1">' +
         '<a class="tower" data-i="' + i + '" href="' + href(b.p) + '" aria-label="' + b.p.name + ', ' + b.p.place + ' — ' + b.status + '" style="position:absolute;left:' + (-b.w / 2) + 'px;bottom:1490px;width:' + b.w + 'px;height:' + b.h + 'px;animation-delay:' + (0.15 + i * 0.09).toFixed(2) + 's">' +
           '<span class="lbl" style="position:absolute;left:50%;bottom:calc(100% + ' + (b.img ? 14 : b.roof ? Math.round(b.w * 0.42) + 16 : 22) + 'px);transform:translateX(-50%) rotate(' + (-b.ang) + 'deg);transform-origin:50% 100%;text-align:center;white-space:nowrap;line-height:1.25">' +
-            '<span class="lbl-name" style="display:block;font-weight:800;font-size:13px;padding:2px 6px">' + b.p.name.replace(' by André Builders', '').replace(' Independent Bungalows', ' Bungalows') + '</span>' +
+            '<span class="lbl-name" style="display:block;font-weight:700;font-size:13px;padding:2px 6px">' + b.p.name.replace(' by André Builders', '').replace(' Independent Bungalows', ' Bungalows') + '</span>' +
             '<span style="display:block;font-size:11px;color:#4A463F">' + b.p.place + '</span>' +
             '<span class="mono" style="display:block;font-size:9px;margin-top:2px;color:' + b.statusC + '">' + b.status + '</span>' +
             '<span aria-hidden="true" style="position:absolute;left:50%;top:100%;height:' + (b.img || b.roof ? 12 : 18) + 'px;border-left:1px dashed rgba(26,25,23,.5)"></span>' +
@@ -212,7 +212,7 @@
     var done = PROJECTS.filter(function (p) { return p.status === 'done'; });
     html($('#sheets'), map(done, function (p, i) {
       return '<a class="sheet" href="' + href(p) + '" style="top:' + (150 + i * 18) + 'px;display:flex;flex-wrap:wrap;text-decoration:none;color:#1A1917;background:#FAF8F3;border:1.5px solid #1A1917;box-shadow:0 -20px 40px -30px rgba(26,25,23,.4);min-height:520px">' +
-        '<div class="zoom" style="flex:1 1 560px;min-height:420px;position:relative;border-right:1.5px solid #1A1917">' + visual(p, { label: 'Elevation · photographs coming' }) + '</div>' +
+        '<div class="zoom" style="flex:1 1 560px;min-height:420px;position:relative;border-right:1.5px solid #1A1917">' + (THUMB[p.id] ? thumb(p) : visual(p, { label: 'Elevation · photographs coming' })) + '</div>' +
         '<div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column">' +
           '<div class="mono" style="display:flex;justify-content:space-between;padding:14px 22px;border-bottom:1px solid rgba(26,25,23,.25);font-size:11px"><span>Sheet P-' + p.no + '</span><span>' + (vlabel(p) || 'Completed') + '</span></div>' +
           '<div style="padding:30px 28px;flex:1"><div class="disp" style="font-size:120px;color:#F5C42C;-webkit-text-stroke:1.5px #1A1917">' + p.no + '</div>' +
@@ -248,7 +248,7 @@
     function drawWho() {
       html($('#who-chips'), map(WHO, function (x, i) {
         var on = i === who;
-        return '<button type="button" class="chip" data-i="' + i + '" aria-pressed="' + on + '" style="min-height:48px;padding:0 20px;border:2px solid #1A1917;border-radius:999px;font:700 16px \'Bricolage Grotesque\',sans-serif;cursor:pointer;background:' + (on ? '#1A1917' : 'transparent') + ';color:' + (on ? '#F5C42C' : '#1A1917') + '">' + x.label + '</button>';
+        return '<button type="button" class="chip" data-i="' + i + '" aria-pressed="' + on + '" style="min-height:48px;padding:0 20px;border:2px solid #1A1917;border-radius:999px;font:700 16px \'Instrument Sans\',sans-serif;cursor:pointer;background:' + (on ? '#1A1917' : 'transparent') + ';color:' + (on ? '#F5C42C' : '#1A1917') + '">' + x.label + '</button>';
       }));
       var c = WHO[who];
       $('#who-say').textContent = '“' + c.say + '”';
@@ -279,13 +279,19 @@
     html($('#journey'), map(PROJECTS, function (p) {
       var S = st(p);
       return '<a class="rv" href="' + href(p) + '" style="display:block;text-decoration:none;color:#1A1917"><div class="disp" style="font-size:52px;color:#B4502C">' + p.no + '</div>' +
-        '<div style="margin-top:10px;font-weight:800;font-size:19px">' + p.name + '</div>' +
+        '<div style="margin-top:10px;font-weight:700;font-size:19px">' + p.name + '</div>' +
         '<div style="margin-top:4px;color:#5E5950;line-height:1.5">' + p.place + ' · ' + p.homes + '</div>' +
         '<div class="mono" style="margin-top:6px;font-size:10px;color:' + S.color + '">' + S.mark + ' ' + (p.journey || S.short) + '</div></a>';
     }));
   }
 
   /* -------------------------------------------------------------- PROJECTS */
+  /* Completed buildings: portfolio thumbnails (assets/img/portfolio/<id>.jpg), used on the home page and the Projects page */
+  var THUMB = { 'leena': 1, 'peter-paul': 1, 'damien-residency': 1, 'damien-apartments': 1, 'pearl': 1, 'shursti': 1 };
+  function thumb(p) {
+    return '<img src="' + IMG + 'portfolio/' + p.id + '.jpg" alt="' + p.name + ', ' + p.place + '" loading="lazy" width="1376" height="768" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%">';
+  }
+
   function initProjects() {
     var done = PROJECTS.filter(function (p) { return p.status === 'done' || p.status === 'tbc'; });
     var live = PROJECTS.filter(function (p) { return p.status === 'live'; });
@@ -293,9 +299,9 @@
     var spans = [7, 5, 4, 4, 4, 12];
 
     html($('#done-grid'), map(done, function (p, i) {
-      var span = spans[i] || 4, ih = span >= 7 || span === 5 ? 460 : (span === 12 ? 420 : 340);
+      var span = spans[i] || 4, ih = span >= 7 || span === 5 ? 460 : (span === 12 ? 660 : 340);
       return '<a class="lift rv" href="' + href(p) + '" style="grid-column:span ' + span + ';text-decoration:none;color:#1A1917;border:1.5px solid #1A1917;background:#FAF8F3;display:flex;flex-direction:column;min-width:0">' +
-        '<div class="zoom" style="height:' + ih + 'px;max-height:70vw;position:relative;border-bottom:1.5px solid #1A1917">' + visual(p) + '<span class="mono" style="position:absolute;right:12px;top:12px;background:#FAF8F3;padding:5px 8px;font-size:10px">P-' + p.no + '</span></div>' +
+        '<div class="zoom" style="height:' + ih + 'px;max-height:70vw;position:relative;border-bottom:1.5px solid #1A1917">' + (THUMB[p.id] ? thumb(p) : visual(p)) + '<span class="mono" style="position:absolute;right:12px;top:12px;background:#FAF8F3;padding:5px 8px;font-size:10px">P-' + p.no + '</span></div>' +
         '<div style="padding:20px 22px 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px"><div><div class="disp" style="font-size:34px">' + p.name + '</div><div class="ser" style="font-size:20px;margin-top:4px">' + p.loc + ', Goa</div></div>' +
         '<div class="mono" style="font-size:10px;text-align:right;color:' + st(p).color + ';line-height:1.6">' + p.homes + '<br>' + st(p).short + (vlabel(p) ? '<br>' + vlabel(p) : '') + '</div></div></a>';
     }));
@@ -321,7 +327,7 @@
     function draw() {
       html($('#proj-tabs'), map(tabs, function (t) {
         var on = t[0] === cur;
-        return '<button type="button" role="tab" data-k="' + t[0] + '" aria-selected="' + on + '" style="min-height:56px;padding:0 22px;border:0;border-right:1.5px solid #1A1917;cursor:pointer;font:700 16px \'Bricolage Grotesque\',sans-serif;background:' + (on ? '#1A1917' : 'transparent') + ';color:' + (on ? '#F5C42C' : '#1A1917') + ';display:flex;align-items:center;gap:10px">' + t[1] + ' <span class="mono" style="font-size:11px;opacity:.75">' + String(t[2]).padStart(2, '0') + '</span></button>';
+        return '<button type="button" role="tab" data-k="' + t[0] + '" aria-selected="' + on + '" style="min-height:56px;padding:0 22px;border:0;border-right:1.5px solid #1A1917;cursor:pointer;font:700 16px \'Instrument Sans\',sans-serif;background:' + (on ? '#1A1917' : 'transparent') + ';color:' + (on ? '#F5C42C' : '#1A1917') + ';display:flex;align-items:center;gap:10px">' + t[1] + ' <span class="mono" style="font-size:11px;opacity:.75">' + String(t[2]).padStart(2, '0') + '</span></button>';
       }));
       $('#done').hidden = !(cur === 'all' || cur === 'done');
       $('#live').hidden = !(cur === 'all' || cur === 'live');
@@ -372,7 +378,7 @@
         : '<div class="rv" style="grid-column:span 2;border:1.5px dashed #1A1917;min-height:120px;display:flex;align-items:center;justify-content:center;color:#6B665C;text-align:center;padding:16px">[Project photographs coming soon]</div>');
 
     var units = p.units ? '<section class="bp" style="color:#1A1917"><div class="wrap" style="padding-top:100px;padding-bottom:100px">' +
-      '<div class="mono" style="color:#B4502C">Sheet A-2 · Homes</div><h2 class="disp" style="margin:14px 0 36px;font-size:clamp(48px,5vw,72px)">What’s inside<span class="ser" style="font-weight:400">.</span></h2>' +
+      '<h2 class="disp" style="margin:0 0 36px;font-size:clamp(48px,5vw,72px)">What’s inside<span class="ser" style="font-weight:400">.</span></h2>' +
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px">' +
       map(p.units, function (u) { return '<div class="rv" style="background:#FAF8F3;border:1.5px solid #1A1917;padding:26px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><div class="disp" style="font-size:34px">' + u.label + '</div>' + (u.count ? '<span class="tag" style="color:#B4502C">' + u.count + '</span>' : '') + '</div><p style="margin:14px 0 0;color:#5E5950;line-height:1.55">' + u.body + '</p></div>'; }) +
       '</div>' + (p.unitsNote ? '<p class="mono" style="margin:16px 0 0;font-size:10px;color:#6B665C">' + p.unitsNote + '</p>' : '') +
@@ -386,7 +392,7 @@
     var build = p.build ? '<section class="wrap" style="padding-top:110px;padding-bottom:110px">' +
       '<h2 class="disp rv" style="margin:0 0 40px;font-size:clamp(48px,6vw,96px)">' + (p.status === 'done' ? 'From plot to keys' : 'Progress so far') + '<span class="ser" style="font-weight:400">, frame by frame.</span></h2>' +
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px">' +
-      map(p.build, function (s) { return '<figure class="rv" style="margin:0"><div class="zoom built" style="border:1.5px solid #1A1917;height:320px;position:relative"><img src="' + s.src + '" alt="' + s.title + '" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div><figcaption style="margin-top:14px"><span class="mono" style="color:#B4502C;font-size:11px">' + s.no + '</span><div style="font-weight:800;font-size:22px;margin-top:4px">' + s.title + '</div><div style="color:#6B665C;margin-top:4px;line-height:1.5">' + s.body + '</div></figcaption></figure>'; }) +
+      map(p.build, function (s) { return '<figure class="rv" style="margin:0"><div class="zoom built" style="border:1.5px solid #1A1917;height:320px;position:relative"><img src="' + s.src + '" alt="' + s.title + '" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div><figcaption style="margin-top:14px"><span class="mono" style="color:#B4502C;font-size:11px">' + s.no + '</span><div style="font-weight:700;font-size:22px;margin-top:4px">' + s.title + '</div><div style="color:#6B665C;margin-top:4px;line-height:1.5">' + s.body + '</div></figcaption></figure>'; }) +
       '</div></section>' : '';
 
     var gallery = p.gallery ? '<section style="background:#1A1917;color:#FAF8F3"><div class="wrap" style="padding-top:100px;padding-bottom:100px">' +
@@ -403,7 +409,7 @@
       '</div></section>';
 
     var closing = '<section class="lat" style="color:#FAF8F3"><div class="wrap" style="padding-top:90px;padding-bottom:90px;display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-end">' +
-      '<div><div class="mono" style="opacity:.9">' + p.name + ' · ' + (p.vertical === 'build' ? 'Built' : (p.vertical === 'custom' ? 'Designed & built' : 'Developed')) + ' by André Builders</div><h2 class="disp" style="margin:16px 0 0;font-size:clamp(40px,5vw,80px);max-width:1000px">' + p.closing + '</h2></div>' +
+      '<div><h2 class="disp" style="margin:0;font-size:clamp(40px,5vw,80px);max-width:1000px">' + p.closing + '</h2></div>' +
       '<a class="btn btn-y" href="' + ctaHref + '">' + cta + '</a></div></section>';
 
     var all = (window.AB_PHOTOS || {})[p.id] || [];
@@ -423,17 +429,16 @@
         '<a href="projects.html" class="mono" style="margin-right:14px;text-decoration:none">← All projects</a>' +
         map(PROJECTS, function (d) {
           var on = d.id === p.id;
-          return '<a href="' + href(d) + '"' + (on ? ' aria-current="page"' : '') + ' style="display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1.5px solid #1A1917;text-decoration:none;font:700 13px \'Bricolage Grotesque\',sans-serif;background:' + (on ? '#1A1917' : 'transparent') + ';color:' + (on ? '#F5C42C' : '#1A1917') + '">' + d.no + '</a>';
+          return '<a href="' + href(d) + '"' + (on ? ' aria-current="page"' : '') + ' style="display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1.5px solid #1A1917;text-decoration:none;font:700 13px \'Instrument Sans\',sans-serif;background:' + (on ? '#1A1917' : 'transparent') + ';color:' + (on ? '#F5C42C' : '#1A1917') + '">' + d.no + '</a>';
         }) +
       '</div>' +
       '<section class="wrap" style="padding-top:36px;padding-bottom:90px">' +
-        '<div class="mono" style="color:#B4502C">' + p.lede + '</div>' +
-        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin:14px 0 28px">' +
+                '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin:14px 0 28px">' +
           '<h1 class="disp" style="margin:0;font-size:clamp(56px,8vw,136px)">' + p.name + '</h1><div class="ser" style="font-size:30px">' + p.loc + ', Goa</div></div>' +
         hero + facts +
       '</section>' +
       '<section class="wrap" style="padding-bottom:110px;display:flex;flex-wrap:wrap;gap:56px">' +
-        '<div style="flex:1 1 420px;min-width:0"><div class="mono" style="color:#B4502C">About the project</div>' +
+        '<div style="flex:1 1 420px;min-width:0">' +
           '<p class="rv" style="margin:18px 0 0;font-size:clamp(26px,2.4vw,36px);line-height:1.22;font-weight:600;letter-spacing:-.02em">' + p.about[0] + '</p>' +
           '<p class="rv" style="margin:22px 0 0;font-size:19px;line-height:1.6;color:#4A463F">' + p.about[1] + '</p></div>' +
         '<div style="flex:1 1 520px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">' + side + '</div>' +
@@ -482,7 +487,7 @@
         items: ['Identification and evaluation of land parcels', 'Development feasibility and project planning', 'Residential apartment development', 'Design and architectural coordination', 'Statutory approval and documentation coordination', 'Construction and project execution', 'Marketing, sale, customer coordination and handover'],
         note: 'We communicate facts — location, configuration, specifications, approvals and construction progress — not promises about returns or appreciation.',
         cta: 'See our projects', href: 'projects.html' },
-      { id: 'custom-homes', no: '02', title: 'Custom bungalows', who: 'families with a plot', img: IMG + 'signature-villa.jpg', alt: 'A custom villa by André Builders',
+      { id: 'custom-homes', no: '02', title: 'Custom bungalows', who: 'families with a plot', img: IMG + 'portfolio/shursti.jpg', alt: 'Shursti Villa, a bungalow built by André Builders for a client',
         head: 'Your land. Your vision. Our commitment to building it. We coordinate the many people and decisions a home needs, so you can focus on what you want built.',
         items: ['Custom bungalow construction on client-owned plots', 'Luxury and semi-luxury homes', 'Design, architectural, planning and construction coordination', 'Civil and structural construction', 'Plumbing and electrical coordination', 'Interior and finishing coordination, as agreed in scope', 'Site supervision, progress communication and handover'],
         note: 'Scope, responsibilities, specifications, timelines and payment milestones are defined for each project, in writing.',
@@ -527,7 +532,7 @@
     function drawFaq() {
       html($('#faq'), map(FAQ, function (f, i) {
         var on = i === faq;
-        return '<div style="border-bottom:1px solid rgba(26,25,23,.4)"><button type="button" data-i="' + i + '" aria-expanded="' + on + '" style="width:100%;min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;padding:18px 0;text-align:left;font:700 19px \'Bricolage Grotesque\',sans-serif;color:#1A1917;cursor:pointer"><span>' + f.q + '</span><span aria-hidden="true" style="color:#B4502C;font-size:26px">' + (on ? '−' : '+') + '</span></button>' +
+        return '<div style="border-bottom:1px solid rgba(26,25,23,.4)"><button type="button" data-i="' + i + '" aria-expanded="' + on + '" style="width:100%;min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;padding:18px 0;text-align:left;font:700 19px \'Instrument Sans\',sans-serif;color:#1A1917;cursor:pointer"><span>' + f.q + '</span><span aria-hidden="true" style="color:#B4502C;font-size:26px">' + (on ? '−' : '+') + '</span></button>' +
           (on ? '<p style="margin:0 0 22px;color:#5E5950;font-size:17px;line-height:1.65">' + f.a + '</p>' : '') + '</div>';
       }));
     }
@@ -543,11 +548,11 @@
     function draw() {
       html($('#cats'), map(cats, function (c) {
         var on = c === cur;
-        return '<button type="button" data-c="' + c + '" aria-pressed="' + on + '" style="min-height:52px;padding:0 20px;border:0;border-right:1.5px solid #1A1917;cursor:pointer;font:700 15px \'Bricolage Grotesque\',sans-serif;background:' + (on ? '#1A1917' : 'transparent') + ';color:' + (on ? '#F5C42C' : '#1A1917') + '">' + c + '</button>';
+        return '<button type="button" data-c="' + c + '" aria-pressed="' + on + '" style="min-height:52px;padding:0 20px;border:0;border-right:1.5px solid #1A1917;cursor:pointer;font:700 15px \'Instrument Sans\',sans-serif;background:' + (on ? '#1A1917' : 'transparent') + ';color:' + (on ? '#F5C42C' : '#1A1917') + '">' + c + '</button>';
       }));
       var list = cur === 'All' ? POSTS : POSTS.filter(function (p) { return p.cat === cur; });
       html($('#posts'), map(list, function (p) {
-        return '<a class="lift" href="' + C.instagram + '" style="display:block;text-decoration:none;color:#1A1917;border:1.5px solid #1A1917;background:#FAF8F3"><img src="' + p.img + '" alt="' + p.title + '" loading="lazy" style="width:100%;aspect-ratio:' + p.ratio + ';object-fit:cover;display:block;border-bottom:1.5px solid #1A1917"><div style="padding:18px 20px 22px"><div class="mono" style="font-size:10px;display:flex;justify-content:space-between"><span style="color:#B4502C">' + p.cat + '</span><span>' + p.read + '</span></div><div style="margin-top:10px;font-weight:800;font-size:22px;line-height:1.2;letter-spacing:-.01em">' + p.title + '</div></div></a>';
+        return '<a class="lift" href="' + C.instagram + '" style="display:block;text-decoration:none;color:#1A1917;border:1.5px solid #1A1917;background:#FAF8F3"><img src="' + p.img + '" alt="' + p.title + '" loading="lazy" style="width:100%;aspect-ratio:' + p.ratio + ';object-fit:cover;display:block;border-bottom:1.5px solid #1A1917"><div style="padding:18px 20px 22px"><div class="mono" style="font-size:10px;display:flex;justify-content:space-between"><span style="color:#B4502C">' + p.cat + '</span><span>' + p.read + '</span></div><div style="margin-top:10px;font-weight:700;font-size:22px;line-height:1.2;letter-spacing:-.01em">' + p.title + '</div></div></a>';
       }));
     }
     $('#cats').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { cur = b.dataset.c; draw(); } });
@@ -569,7 +574,7 @@
     function draw() {
       html($('#types'), map(TYPES, function (x, k) {
         var on = k === t;
-        return '<button type="button" data-k="' + k + '" aria-pressed="' + on + '" style="min-height:46px;padding:0 16px;border:2px solid #1A1917;border-radius:999px;cursor:pointer;font:700 17px \'Bricolage Grotesque\',sans-serif;background:' + (on ? '#1A1917' : 'transparent') + ';color:' + (on ? '#F5C42C' : '#1A1917') + '">' + x.label + '</button>';
+        return '<button type="button" data-k="' + k + '" aria-pressed="' + on + '" style="min-height:46px;padding:0 16px;border:2px solid #1A1917;border-radius:999px;cursor:pointer;font:700 17px \'Instrument Sans\',sans-serif;background:' + (on ? '#1A1917' : 'transparent') + ';color:' + (on ? '#F5C42C' : '#1A1917') + '">' + x.label + '</button>';
       }));
       var c = TYPES[t];
       $('#c-topic').textContent = proj ? proj.name : c.topic;

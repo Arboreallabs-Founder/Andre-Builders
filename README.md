@@ -25,6 +25,6 @@ AI-generated images (`file_0000…png`) are tagged "Impression". Landmark Apartm
 To regenerate after adding photos, re-run the export script on the zips.
 
 ## Still to fill in
-- RERA numbers, office hours, Andre's portrait
+- RERA numbers, office hours
 - Progress bars for Fortune and Camurlim are indicative (`pct` in data.js)
 - Forms show a confirmation but don't send yet: hook a backend (e.g. Formspree) at `TODO: send payload` in site.js
