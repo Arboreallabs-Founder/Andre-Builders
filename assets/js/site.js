@@ -55,8 +55,6 @@
     var items = [['about', 'Our story', 'about.html'], ['projects', 'Projects', 'projects.html'], ['services', 'Services', 'services.html'], ['blog', 'Blog', 'blog.html'], ['contact', 'Contact', 'contact.html']];
     return '' +
       '<header class="nav">' +
-        '<div class="wrap mono nav-top"><span>Real estate development &amp; custom homes · Vasco da Gama, Goa</span>' +
-          '<span style="display:flex;gap:20px"><a href="tel:' + C.tel + '">' + C.phone + '</a><a href="' + C.instagram + '">Instagram</a><a href="' + C.whatsapp + '">WhatsApp</a></span></div>' +
         '<nav aria-label="Main" class="wrap nav-main">' +
           '<a class="brand" href="index.html" aria-label="André Builders home"><img src="' + IMG + 'logo.png" alt="André Builders — the keys to your home" width="900" height="331"></a>' +
           '<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu <span aria-hidden="true">≡</span></button>' +
@@ -81,9 +79,9 @@
             '<div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start"><span style="background:#FAF8F3;padding:10px 14px;display:inline-block"><img src="' + IMG + 'logo.png" alt="André Builders logo" style="height:64px;width:auto;display:block"></span><span class="ser" style="font-size:20px;line-height:1.2">Building confidence.<br>Creating value.<br>Homes for generations.</span></div>' +
             '<div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#F5C42C">Site map</span><a class="fl" href="about.html">Our story</a><a class="fl" href="projects.html">Projects</a><a class="fl" href="services.html">Services</a><a class="fl" href="blog.html">Blog</a></div>' +
             '<div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#F5C42C">Build with us</span><a class="fl" href="services.html#development">Buy a home</a><a class="fl" href="services.html#custom-homes">Build on your plot</a><a class="fl" href="services.html#nri">For NRIs &amp; overseas Goans</a></div>' +
-            '<div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#F5C42C">Office</span><span>' + C.address.join('<br>') + '</span><a class="fl" href="tel:' + C.tel + '">' + C.phone + '</a></div>' +
+            '<div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#F5C42C">Office</span><span>' + C.address.join('<br>') + '</span><a class="fl" href="tel:' + C.tel + '">' + C.phone + '</a><a class="fl" href="' + C.whatsapp + '">WhatsApp</a><a class="fl" href="' + C.instagram + '">Instagram</a></div>' +
           '</div>' +
-          '<div class="mono" style="margin-top:56px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:11px;opacity:.7"><span>© ' + new Date().getFullYear() + ' André Builders, Goa</span><span>RERA [to be added]</span><span>Sheet 00 · Footer</span></div>' +
+          '<div class="mono" style="margin-top:56px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:11px;opacity:.7"><span>© ' + new Date().getFullYear() + ' André Builders</span><span>Real estate development &amp; custom homes · Vasco da Gama, Goa</span></div>' +
         '</div>' +
       '</footer>';
   }
