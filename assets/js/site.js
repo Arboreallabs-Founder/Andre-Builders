@@ -79,7 +79,7 @@
             '<div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start"><span style="background:#FAF8F3;padding:10px 14px;display:inline-block"><img src="' + IMG + 'logo.png" alt="André Builders logo" style="height:64px;width:auto;display:block"></span><span class="ser" style="font-size:20px;line-height:1.2">Building confidence.<br>Creating value.<br>Homes for generations.</span></div>' +
             '<div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#F5C42C">Site map</span><a class="fl" href="about.html">Our story</a><a class="fl" href="projects.html">Projects</a><a class="fl" href="services.html">Services</a><a class="fl" href="blog.html">Blog</a></div>' +
             '<div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#F5C42C">Build with us</span><a class="fl" href="services.html#development">Buy a home</a><a class="fl" href="services.html#custom-homes">Build on your plot</a><a class="fl" href="services.html#nri">For NRIs &amp; overseas Goans</a></div>' +
-            '<div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#F5C42C">Office</span><span>' + C.address.join('<br>') + '</span><a class="fl" href="tel:' + C.tel + '">' + C.phone + '</a><a class="fl" href="' + C.whatsapp + '">WhatsApp</a><a class="fl" href="' + C.instagram + '">Instagram</a></div>' +
+            '<div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#F5C42C">Office</span><span>' + C.address.join('<br>') + '</span><a class="fl" href="tel:' + C.tel + '">' + C.phone + '</a>' + map(C.emails, function (e) { return '<a class="fl" href="mailto:' + e + '">' + e + '</a>'; }) + '<a class="fl" href="' + C.whatsapp + '">WhatsApp</a><a class="fl" href="' + C.instagram + '">Instagram</a></div>' +
           '</div>' +
           '<div class="mono" style="margin-top:56px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:11px;opacity:.7"><span>© ' + new Date().getFullYear() + ' André Builders</span><span>Real estate development &amp; custom homes · Vasco da Gama, Goa</span></div>' +
         '</div>' +
@@ -128,7 +128,7 @@
     /* Hero skyline: completed buildings as photo cut-outs (assets/img/sky/<id>.png), under-construction ones drawn. Upcoming projects are left out here. */
     var order = ['damien-apartments', 'fortune', 'peter-paul', 'leena', 'pearl', 'damien-residency', 'camurlim', 'shursti'];
     var PHOTO = { /* display height (px) and image width/height ratio */
-      'leena': [215, 560 / 454], 'peter-paul': [102, 560 / 274], 'damien-residency': [178, 560 / 483],
+      'leena': [215, 560 / 454], 'peter-paul': [140, 560 / 274], 'damien-residency': [178, 560 / 483],
       'damien-apartments': [150, 560 / 387], 'pearl': [225, 464 / 560], 'shursti': [135, 560 / 434]
     };
     var R = 1490, GAP = -28, arc = 0;
@@ -140,8 +140,7 @@
         p: p, mid: mid, img: ph ? 'assets/img/sky/' + id + '.png' : '', w: w, h: h, body: s.body, side: s.side, roof: s.roof,
         slab: s.slab || '#F6F1E6', glass: s.glass || '#4A5560', edge: s.edge || 'none',
         status: S.short, statusC: S.color,
-        code: p.status === 'soon' ? 'Coming soon' : (p.status === 'live' ? 'Live site' : 'Sheet P-' + p.no),
-        cta: p.status === 'soon' ? 'Register interest' : (p.status === 'live' ? 'See the build' : 'Step inside')
+                cta: p.status === 'soon' ? 'Register interest' : (p.status === 'live' ? 'See the build' : 'Step inside')
       };
     });
     var total = arc - GAP;
@@ -176,7 +175,7 @@
     planet.insertAdjacentHTML('beforeend', towers + trees);
 
     /* Phones: the same buildings as a swipeable row standing on the ground */
-    var strip = map(sky, function (b) {
+    var strip = sky.map(function (b) {
       var face = 'repeating-linear-gradient(180deg,' + b.slab + ' 0 4px,transparent 4px 26px),';
       var body = b.img ? '<img src="' + b.img + '" alt="" loading="lazy" style="position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%">' :
         (b.roof ? '<span aria-hidden="true" style="position:absolute;left:-8%;right:-8%;bottom:100%;height:' + Math.round(b.w * 0.42) + 'px;background:' + b.roof + ';clip-path:polygon(50% 0,100% 100%,0 100%)"></span>' : '') +
@@ -186,18 +185,34 @@
         '<span class="skm-l"><b>' + b.p.name.replace(' by André Builders', '').replace(' Independent Bungalows', ' Bungalows') + '</b><span>' + b.p.place + '</span><span class="mono" style="color:' + b.statusC + '">' + b.status + '</span></span>' +
         '<span class="skm-b" style="width:' + b.w + 'px;height:' + b.h + 'px;margin-top:' + (b.roof && !b.img ? Math.round(b.w * 0.42) + 8 : 8) + 'px">' + body + '</span></a>';
     });
-    $('.sky').insertAdjacentHTML('afterbegin', '<div class="mono sky-hint">Swipe to see all ' + sky.length + ' buildings →</div><div class="sky-m">' + strip + '</div>');
-    var sm = $('.sky-m'), lk = sm && sm.children[sel];
-    if (sm && lk && sm.offsetWidth) sm.scrollLeft = lk.offsetLeft - (sm.clientWidth - lk.offsetWidth) / 2;
+    /* Two copies side by side so the row can scroll forever; the second copy is hidden from screen readers */
+    var copy = strip.map(function (a) { return a.replace('<a class="skm"', '<a class="skm" aria-hidden="true" tabindex="-1"'); });
+    $('.sky').insertAdjacentHTML('afterbegin', '<div class="sky-m">' + strip.join('') + copy.join('') + '</div>');
+    var sm = $('.sky-m');
+    if (sm && sm.offsetWidth) {
+      var loopW = function () { return sm.children[sky.length].offsetLeft - sm.children[0].offsetLeft; };
+      var lk = sm.children[sel];
+      sm.scrollLeft = lk.offsetLeft - (sm.clientWidth - lk.offsetWidth) / 2;
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches, held = false, resume = 0, pos = sm.scrollLeft, last = 0;
+      var hold = function () { held = true; clearTimeout(resume); };
+      var free = function () { clearTimeout(resume); resume = setTimeout(function () { held = false; pos = sm.scrollLeft; }, 2500); };
+      sm.addEventListener('touchstart', hold, { passive: true });
+      sm.addEventListener('touchend', free, { passive: true });
+      sm.addEventListener('pointerdown', hold);
+      sm.addEventListener('pointerup', free);
+      sm.addEventListener('scroll', function () {
+        var L = loopW();
+        if (sm.scrollLeft >= L) { sm.scrollLeft -= L; pos -= L; }
+        else if (sm.scrollLeft <= 0) { sm.scrollLeft += L; pos += L; }
+      }, { passive: true });
+      if (!still) (function step(t) {
+        var dt = last ? Math.min(t - last, 50) : 0; last = t;
+        if (!held && sm.offsetWidth) { pos += dt * 0.04; sm.scrollLeft = pos; }
+        requestAnimationFrame(step);
+      })(0);
+    }
 
-    var card = $('#sel-card');
     function pick(i) {
-      var b = sky[i], p = b.p;
-      html(card,
-        '<div style="position:relative;height:170px;border-bottom:1.5px solid #1A1917;overflow:hidden">' + visual(p, { w: 90, h: 100, label: p.status === 'soon' ? 'Concept' : 'Photos coming' }) + '</div>' +
-        '<div style="padding:16px 18px 18px"><div class="mono" style="display:flex;justify-content:space-between;gap:10px;font-size:10px"><span>' + b.code + '</span><span style="color:' + b.statusC + '">● ' + b.status + '</span></div>' +
-        '<div class="disp" style="margin-top:8px;font-size:30px">' + p.name + '</div><div style="margin-top:4px;color:#4A463F">' + p.loc + ' · ' + p.homes + '</div></div>' +
-        '<a class="btn btn-y" href="' + href(p) + '" style="display:flex;justify-content:space-between;width:100%;border-radius:0">' + b.cta + ' <span aria-hidden="true">→</span></a>');
       $$('.tower', planet).forEach(function (t) { $('.lbl-name', t).style.background = (+t.dataset.i === i) ? '#F5C42C' : 'transparent'; });
     }
     $$('.tower', planet).forEach(function (t) {
@@ -206,13 +221,26 @@
     });
     pick(sel);
 
+    /* Sky parallax: the sky moves at a third of the scroll speed while the hero is on screen */
+    var skyImg = $('.hero-sky-img');
+    if (skyImg && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var hero = skyImg.closest('section'), ticking = false;
+      var drift = function () {
+        ticking = false;
+        var y = scrollY;
+        if (y < hero.offsetHeight + hero.offsetTop) skyImg.style.transform = 'translate3d(0,' + (y * 0.35).toFixed(1) + 'px,0)';
+      };
+      addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
+      drift();
+    }
+
     /* Portfolio stacking sheets — completed work */
     var done = PROJECTS.filter(function (p) { return p.status === 'done'; });
     html($('#sheets'), map(done, function (p, i) {
       return '<a class="sheet" href="' + href(p) + '" style="top:' + (150 + i * 18) + 'px;display:flex;flex-wrap:wrap;text-decoration:none;color:#1A1917;background:#FAF8F3;border:1.5px solid #1A1917;box-shadow:0 -20px 40px -30px rgba(26,25,23,.4);min-height:520px">' +
         '<div class="zoom" style="flex:1 1 560px;min-height:420px;position:relative;border-right:1.5px solid #1A1917">' + (THUMB[p.id] ? thumb(p) : visual(p, { label: 'Elevation · photographs coming' })) + '</div>' +
         '<div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column">' +
-          '<div class="mono" style="display:flex;justify-content:space-between;padding:14px 22px;border-bottom:1px solid rgba(26,25,23,.25);font-size:11px"><span>Sheet P-' + p.no + '</span><span>' + (vlabel(p) || 'Completed') + '</span></div>' +
+          '<div class="mono" style="padding:14px 22px;border-bottom:1px solid rgba(26,25,23,.25);font-size:11px">' + (vlabel(p) || 'Completed') + '</div>' +
           '<div style="padding:30px 28px;flex:1"><div class="disp" style="font-size:120px;color:#F5C42C;-webkit-text-stroke:1.5px #1A1917">' + p.no + '</div>' +
           '<div class="disp" style="margin-top:10px;font-size:clamp(36px,3.6vw,48px)">' + p.name + '</div><div class="ser" style="font-size:24px;margin-top:6px">' + p.loc + ', Goa</div></div>' +
           '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(26,25,23,.25)">' +
@@ -221,6 +249,14 @@
           '<div style="padding:18px 22px;background:#1A1917;color:#FAF8F3;font-weight:700;display:flex;justify-content:space-between">Look closer <span aria-hidden="true">→</span></div>' +
         '</div></a>';
     }));
+    /* Each sheet sticks high enough that its whole card (and the Look closer bar) fits on screen */
+    var sheets = $$('#sheets .sheet');
+    function fitSheets() {
+      var tall = 0; sheets.forEach(function (el) { tall = Math.max(tall, el.offsetHeight); });
+      var step = 14, base = Math.max(16, Math.min(150, innerHeight - tall - 20 - (sheets.length - 1) * step));
+      sheets.forEach(function (el, i) { el.style.top = (base + i * step) + 'px'; });
+    }
+    fitSheets(); addEventListener('resize', fitSheets);
 
     /* Leena, from plot to keys — film strip */
     var leena = byId('leena');
@@ -485,7 +521,7 @@
         items: ['Identification and evaluation of land parcels', 'Development feasibility and project planning', 'Residential apartment development', 'Design and architectural coordination', 'Statutory approval and documentation coordination', 'Construction and project execution', 'Marketing, sale, customer coordination and handover'],
         note: 'We communicate facts — location, configuration, specifications, approvals and construction progress — not promises about returns or appreciation.',
         cta: 'See our projects', href: 'projects.html' },
-      { id: 'custom-homes', no: '02', title: 'Custom bungalows', who: 'families with a plot', img: IMG + 'portfolio/shursti.jpg', alt: 'Shursti Villa, a bungalow built by André Builders for a client',
+      { id: 'custom-homes', no: '02', title: 'Custom bungalows', who: 'families with a plot', img: IMG + 'shursti/street.jpg', alt: 'Shursti Villa, a bungalow built by André Builders for a client',
         head: 'Your land. Your vision. Our commitment to building it. We coordinate the many people and decisions a home needs, so you can focus on what you want built.',
         items: ['Custom bungalow construction on client-owned plots', 'Luxury and semi-luxury homes', 'Design, architectural, planning and construction coordination', 'Civil and structural construction', 'Plumbing and electrical coordination', 'Interior and finishing coordination, as agreed in scope', 'Site supervision, progress communication and handover'],
         note: 'Scope, responsibilities, specifications, timelines and payment milestones are defined for each project, in writing.',
@@ -496,16 +532,8 @@
         note: 'Many of our customers can’t visit the site every day. That’s the case we plan around.',
         cta: 'Plan from abroad', href: 'contact.html?as=nri' }
     ];
-    var FAQ = [
-      { q: 'Do you build on my own plot?', a: 'Yes. Custom bungalow construction on client-owned plots is one of our two core businesses. Share the plot location and size and we’ll start with a conversation and a site visit.' },
-      { q: 'How are scope and payments agreed?', a: 'For every project, the scope of work, responsibilities, specifications, timelines and payment milestones are defined and agreed before work begins.' },
-      { q: 'I live outside India. Can I still build or buy?', a: 'Yes — many of our customers are NRIs and overseas Goans. We keep you informed with regular progress communication. [Confirm NRI documentation specifics with a CA / legal advisor.]' },
-      { q: 'Do you promise investment returns?', a: 'No. We tell you about the project, its location, configuration, specifications, approvals and progress — clearly and factually — so you can make your own informed decision.' },
-      { q: 'Can I see your completed work?', a: 'Yes. Leena Apartments, Peter Paul Enclave, Damien Residency, Damien Apartments, Pearl and Shursti Villa are completed. Ask us to arrange a visit.' },
-      { q: 'Are your projects RERA registered?', a: '[Add RERA numbers per project.]' }
-    ];
     var hashIdx = SVC.map(function (s) { return '#' + s.id; }).indexOf(location.hash);
-    var open = hashIdx > -1 ? hashIdx : 0, faq = 0;
+    var open = hashIdx > -1 ? hashIdx : 0;
 
     function drawSvc() {
       html($('#svc'), map(SVC, function (s, i) {
@@ -527,15 +555,7 @@
     }
     $('#svc').addEventListener('click', function (e) { var b = e.target.closest('button.row'); if (b) { var i = +b.dataset.i; open = open === i ? -1 : i; drawSvc(); } });
 
-    function drawFaq() {
-      html($('#faq'), map(FAQ, function (f, i) {
-        var on = i === faq;
-        return '<div style="border-bottom:1px solid rgba(26,25,23,.4)"><button type="button" data-i="' + i + '" aria-expanded="' + on + '" style="width:100%;min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;padding:18px 0;text-align:left;font:700 19px \'Instrument Sans\',sans-serif;color:#1A1917;cursor:pointer"><span>' + f.q + '</span><span aria-hidden="true" style="color:#B4502C;font-size:26px">' + (on ? '−' : '+') + '</span></button>' +
-          (on ? '<p style="margin:0 0 22px;color:#5E5950;font-size:17px;line-height:1.65">' + f.a + '</p>' : '') + '</div>';
-      }));
-    }
-    $('#faq').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { var i = +b.dataset.i; faq = faq === i ? -1 : i; drawFaq(); } });
-    drawSvc(); drawFaq();
+    drawSvc();
     if (hashIdx > -1) document.getElementById(SVC[hashIdx].id).scrollIntoView();
   }
 

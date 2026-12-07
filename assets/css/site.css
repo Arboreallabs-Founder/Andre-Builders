@@ -97,8 +97,10 @@ input,select,textarea,button{font:inherit}
 .tower:focus-visible{outline:2px dashed #B4502C;outline-offset:6px}
 .sky{position:relative;height:510px;margin-top:0;overflow:hidden}
 .sky-scale{position:absolute;inset:0;transform-origin:50% 300px}
-@media (max-width:1100px){.sky-scale{transform:scale(.74)}}
-.sky-legend{position:absolute;left:0;right:0;bottom:26px;z-index:4;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:11px;color:#E9E4D8}
+@media (max-width:1420px){.sky-scale{transform:scale(.9)}}
+@media (max-width:1240px){.sky-scale{transform:scale(.8)}}
+@media (max-width:1100px){.sky-scale{transform:scale(.7)}}
+#sheets{gap:clamp(28px,30vh,280px)}
 .sheet{position:sticky}
 .chip{transition:background .2s,color .2s}
 .hs{background:#1A1917;color:#FAF8F3;height:2200px;position:relative}
@@ -138,23 +140,21 @@ input,select,textarea,button{font:inherit}
 }
 
 /* ---------- Phones ---------- */
-.sky-m,.sky-hint{display:none}
+.sky-m{display:none}
 @media (max-width:760px){
   .sky{height:auto;margin-top:28px;overflow:visible}
   .sky-scale{display:none}
-  .sky-hint{display:block;padding:0 20px 6px;font-size:10px;color:#6B665C}
-  .sky-m{display:flex;align-items:flex-end;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:12px 20px 0;scrollbar-width:none;background:linear-gradient(to top,#55703C 0 8px,#6E8A4E 8px 16px,transparent 16px)}
+  .sky-m{display:flex;align-items:flex-end;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;padding:12px 20px 0;scrollbar-width:none;background:linear-gradient(to top,#55703C 0 8px,#6E8A4E 8px 16px,transparent 16px)}
   .sky-m::-webkit-scrollbar{display:none}
-  .skm{flex:0 0 auto;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#1A1917;padding-bottom:12px}
+  .skm{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#1A1917;padding-bottom:12px}
   .skm-l{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.25;white-space:nowrap}
   .skm-l b{font-size:13px;font-weight:700}
   .skm-l span{font-size:11px;color:#4A463F}
   .skm-l .mono{font-size:9px;margin-top:2px}
   .skm-b{position:relative;display:block}
-  .sky-legend{position:static;background:#1A1917;padding-top:16px;padding-bottom:16px}
-  .sky-legend span:not(:first-child){display:none}
   /* stacked portfolio sheets: no sticky overlap on small screens */
   .sheet{position:relative!important;top:auto!important}
+  #sheets{gap:28px}
   /* top strip: just the contact links */
   .nav-top>span:first-child{display:none}
   .brand img{height:56px}
@@ -167,3 +167,28 @@ input,select,textarea,button{font:inherit}
   #enquiry .blank{width:calc(100% - 16px)!important}
   #enquiry{font-size:24px!important;line-height:1.7!important}
 }
+
+/* Home hero sky — sits behind the text and skyline, drifts slower than the page */
+.hero-sky{position:absolute;left:0;right:0;top:0;height:100%;z-index:0;pointer-events:none;overflow:hidden}
+.hero-sky-img{position:absolute;left:0;right:0;top:-6%;height:118%;background:url(../img/sky-bg.jpg) center top/cover no-repeat;will-change:transform}
+.hero-sky::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(244,239,229,0) 0%,rgba(244,239,229,0) 38%,rgba(244,239,229,.55) 62%,#F4EFE5 80%)}
+@media (max-width:760px){.hero-sky-img{background-image:url(../img/sky-bg-m.jpg)}}
+
+/* Shared FAQ accordion */
+.faq-sec{color:#1A1917;border-top:1.5px solid #1A1917}
+.faq-list{border-top:1px solid rgba(26,25,23,.4)}
+.faq-i{border-bottom:1px solid rgba(26,25,23,.4)}
+.faq-i summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:18px 0;font-weight:700;font-size:19px;line-height:1.35;cursor:pointer}
+.faq-i summary::-webkit-details-marker{display:none}
+.faq-i summary i{flex:0 0 auto;position:relative;width:16px;height:16px}
+.faq-i summary i::before,.faq-i summary i::after{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:#B4502C;transition:transform .2s}
+.faq-i summary i::after{transform:rotate(90deg)}
+.faq-i[open] summary i::after{transform:rotate(0)}
+.faq-i summary:hover span{text-decoration:underline;text-underline-offset:4px}
+.faq-a{padding:0 0 24px;color:#5E5950;font-size:17px;line-height:1.65;max-width:720px}
+.faq-a p{margin:0 0 12px}
+.faq-a ul{margin:0 0 14px;padding-left:20px}
+.faq-a li{margin:4px 0}
+.faq-a b{color:#1A1917}
+.faq-a a{color:#1A1917;font-weight:700}
+@media (max-width:760px){.faq-i summary{font-size:17px}.faq-a{font-size:16px}}

@@ -9,22 +9,23 @@
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=20261207e">
-<script src="assets/js/data.js?v=20261207e" defer></script>
-<script src="assets/js/site.js?v=20261207e" defer></script>
+<link rel="stylesheet" href="assets/css/site.css?v=20261208o">
+<script src="assets/js/data.js?v=20261208o" defer></script>
+<script src="assets/js/site.js?v=20261208o" defer></script>
+<script src="assets/js/faq.js?v=20261208o" defer></script>
 </head>
 <body class="ab" data-page="home">
 <div class="tape" aria-hidden="true"><i></i></div>
 
 <!-- HERO · curved-ground skyline -->
 <section class="bp" style="color:#1A1917;position:relative;overflow:hidden;background-color:#F4EFE5">
+  <div class="hero-sky" aria-hidden="true"><div class="hero-sky-img"></div></div>
   <div data-nav></div>
   <div class="wrap" style="position:relative;z-index:5;padding-top:48px;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-start">
     <div style="flex:1 1 600px;min-width:0">
       <h1 class="disp" style="margin:20px 0 0;font-size:clamp(60px,8vw,128px)">The keys to<br><span class="hl" style="padding-right:.2em">your home</span><span class="ser" style="font-weight:400">.</span></h1>
-      <p style="margin:24px 0 0;max-width:500px;font-size:19px;line-height:1.55;color:#4A463F">Six buildings finished and two rising across South Goa — apartments we’ve developed and homes we’ve built for our clients. Pick one on the skyline to step inside.</p>
+      <p style="margin:24px 0 0;max-width:500px;font-size:19px;line-height:1.55;color:#4A463F">Six buildings finished and two rising across South Goa — apartments we’ve developed and homes we’ve built for our clients.</p>
     </div>
-    <div id="sel-card" aria-live="polite" style="flex:0 1 340px;min-width:280px;border:1.5px solid #1A1917;background:#FAF8F3"></div>
   </div>
 
   <div class="sky">
@@ -32,9 +33,6 @@
       <div class="planet" id="planet" style="position:absolute;left:50%;top:1800px;width:0;height:0">
         <div aria-hidden="true" style="position:absolute;left:-1500px;top:-1500px;width:3000px;height:3000px;border-radius:50%;background:#1A1917;box-shadow:inset 0 16px 0 #6E8A4E,inset 0 22px 0 #55703C;z-index:2"></div>
       </div>
-    </div>
-    <div class="wrap mono sky-legend">
-      <span>■ Completed · ◧ Under construction</span><span>Hover a building · click to open</span><span>Scroll to explore ↓</span>
     </div>
   </div>
 </section>
@@ -46,7 +44,7 @@
     <div class="rv stats" style="margin-top:48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid #1A1917">
       <div style="padding:20px 20px 0 0"><div class="disp" style="font-size:64px">10</div><div style="margin-top:6px;color:#6B665C">projects across South Goa</div></div>
       <div style="padding:20px 20px 0;border-left:1px solid rgba(26,25,23,.2)"><div class="disp" style="font-size:64px">6</div><div style="margin-top:6px;color:#6B665C">completed &amp; handed over</div></div>
-      <div style="padding:20px 0 0 20px;border-left:1px solid rgba(26,25,23,.2)"><div class="disp" style="font-size:64px">49</div><div style="margin-top:6px;color:#6B665C">apartments in Leena &amp; the two Damien buildings</div></div>
+      <div style="padding:20px 0 0 20px;border-left:1px solid rgba(26,25,23,.2)"><div class="disp" style="font-size:64px">57+</div><div style="margin-top:6px;color:#6B665C">homes handed over to families</div></div>
     </div>
   </div>
 </section>
@@ -59,7 +57,7 @@
       <div style="padding:26px 28px 30px"><div class="disp" style="margin-top:0;font-size:clamp(34px,3.4vw,48px)">Homes we develop<span class="ser" style="font-weight:400">, for you to own.</span></div><p style="margin:14px 0 0;color:#6B665C;line-height:1.55">We identify land, plan the project, coordinate approvals, build, and hand over premium and semi-luxury apartments.</p></div>
     </a>
     <a class="lift rv" href="services.html#custom-homes" style="display:flex;flex-direction:column;text-decoration:none;color:#1A1917;border:1.5px solid #1A1917;background:#FAF8F3">
-      <div class="zoom" style="position:relative;height:340px;border-bottom:1.5px solid #1A1917"><img src="assets/img/portfolio/shursti.jpg" alt="Shursti Villa, a bungalow built by André Builders for a client" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+      <div class="zoom" style="position:relative;height:340px;border-bottom:1.5px solid #1A1917"><img src="assets/img/shursti/street.jpg" alt="Shursti Villa, a bungalow built by André Builders for a client" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
       <div style="padding:26px 28px 30px"><div class="disp" style="margin-top:0;font-size:clamp(34px,3.4vw,48px)">Homes we build<span class="ser" style="font-weight:400">, on your land.</span></div><p style="margin:14px 0 0;color:#6B665C;line-height:1.55">Design coordination, construction and supervision for bungalows on client-owned plots — with scope, timelines and payments agreed up front.</p></div>
     </a>
   </div>
@@ -71,7 +69,7 @@
     <h2 class="disp rv" style="margin:0;font-size:clamp(56px,7vw,112px)">The portfolio<span class="ser" style="font-weight:400;display:block;font-size:.5em;letter-spacing:0;margin-top:10px">six completed projects.</span></h2>
     <a class="btn btn-o rv" href="projects.html" style="color:#1A1917">Portfolio &amp; upcoming →</a>
   </div>
-  <div class="wrap" id="sheets" style="display:flex;flex-direction:column;gap:28px"></div>
+  <div class="wrap" id="sheets" style="display:flex;flex-direction:column"></div>
 </section>
 
 <!-- ON SITE NOW · horizontal film strip -->
@@ -126,6 +124,8 @@
   </div>
   <div id="feed" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px"></div>
 </section>
+
+<div data-faq="docs,ready,nri" data-faq-title="Buying in Goa|, answered plainly." data-faq-more="All buyer questions|blog.html#faq"></div>
 
 <div data-footer></div>
 </body>

@@ -7,6 +7,7 @@ window.AB = (function () {
   var CONTACT = {
     phone: '+91 95453 93876',
     tel: '+919545393876',
+    emails: ['info@andrebuilders.in', 'andre@andrebuilders.in'],
     whatsapp: 'https://walink.me/agyaaf',
     instagram: 'https://www.instagram.com/andrebuilders.goa/',
     address: ['Flat No. 403, Fourth Floor', 'Leena Apartments, Chicalim', 'Vasco da Gama, Goa 403711'],
@@ -118,7 +119,7 @@ window.AB = (function () {
       facts: [['Developer', 'André Builders'], ['Location', 'Near Finolex Colony, Quelossim, Goa'], ['Project type', 'Residential apartments'], ['Total apartments', '9'], ['Status', 'Completed']],
       nearby: [{ h: 'Access to', items: ['Verna and its industrial and commercial areas', 'Cortalim and neighbouring localities', 'Dabolim and the airport corridor', 'Vasco da Gama and its urban facilities', 'Local shops and essential services'] }],
       closing: 'Residential living by André Builders.',
-      hero: I + 'damien-residency/hero.jpg',
+      hero: I + 'portfolio/damien-residency.jpg',
       gallery: [
         { src: I + 'damien-residency/front.jpg', cap: 'The finished building' },
         { src: I + 'damien-residency/block.jpg', cap: 'The block from the lane' },
@@ -134,7 +135,7 @@ window.AB = (function () {
         { src: I + 'damien-residency/build-03-finish.jpg', no: '03 · Paint', title: 'Painted and fitted', body: 'The façade finished in cream and red.' },
         { src: I + 'damien-residency/build-04-flooring.jpg', no: '04 · Floors', title: 'Floors going in', body: 'Tiling the apartments.' },
         { src: I + 'damien-residency/build-05-doors.jpg', no: '05 · Doors', title: 'Teak doors', body: 'Panelled doors hung throughout.' },
-        { src: I + 'damien-residency/build-06-windows.jpg', no: '06 · Keys', title: 'Ready to hand over', body: 'Kitchen fitted, windows glazed.' }
+        { src: I + 'damien-residency/build-06-ready.jpg?v=2', no: '06 · Keys', title: 'Ready to hand over', body: 'Rooms finished, doors hung, balconies open.' }
       ],
       sky: { h: 215, w: 115, body: '#E2D3B8', side: '#C2B192' }
     },
@@ -201,7 +202,7 @@ window.AB = (function () {
         { src: I + 'pearl/build-01-excavation.jpg', no: '01 · Ground', title: 'Excavation', body: 'Cutting into the laterite plot.' },
         { src: I + 'pearl/build-02-footings.jpg', no: '02 · Footings', title: 'Footings and plinth', body: 'Foundations cast below ground.' },
         { src: I + 'pearl/build-03-frame.jpg', no: '03 · Frame', title: 'The RCC frame', body: 'Columns and slabs, floor by floor.' },
-        { src: I + 'pearl/build-04-laterite.jpg', no: '04 · Walls', title: 'Laterite in-fill', body: 'Goan laterite for the walls.' },
+        { src: I + 'pearl/build-04-laterite-hd.jpg', no: '04 · Walls', title: 'Laterite in-fill', body: 'Goan laterite for the walls.' },
         { src: I + 'pearl/build-05-plaster.jpg', no: '05 · Plaster', title: 'Plaster and scaffolding', body: 'The façade smoothed and prepared.' },
         { src: I + 'pearl/build-06-finish.jpg', no: '06 · Keys', title: 'Finished', body: 'Painted and handed over.' }
       ],
