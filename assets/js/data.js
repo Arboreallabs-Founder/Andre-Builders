@@ -7,7 +7,7 @@ window.AB = (function () {
   var CONTACT = {
     phone: '+91 95453 93876',
     tel: '+919545393876',
-    emails: ['info@andrebuilders.in', 'andre@andrebuilders.in'],
+    emails: ['andregomes@andrebuilders.org'],
     whatsapp: 'https://walink.me/agyaaf',
     instagram: 'https://www.instagram.com/andrebuilders.goa/',
     address: ['Flat No. 403, Fourth Floor', 'Leena Apartments, Chicalim', 'Vasco da Gama, Goa 403711'],

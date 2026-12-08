@@ -130,7 +130,7 @@ input,select,textarea,button{font:inherit}
 .g-auto-420{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:28px}
 .g-12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
 @media (max-width:900px){.g-12>*{grid-column:span 12!important}}
-@media (max-width:700px){.stats{grid-template-columns:1fr!important}.stats>div{border-left:0!important;padding-left:0!important}}
+@media (max-width:700px){.stats>div{padding:16px 10px 0!important}.stats>div:first-child{padding-left:0!important}.stats>div:last-child{padding-right:0!important}.stats .disp{font-size:40px!important}.stats>div>div:last-child{font-size:13px;line-height:1.3}}
 
 @media (prefers-reduced-motion: reduce){
   .rv,.hl.mk,.grow,.built,.para,.hs .track,.tower,.planet{animation:none!important;transition:none!important}
@@ -141,6 +141,8 @@ input,select,textarea,button{font:inherit}
 
 /* ---------- Phones ---------- */
 .sky-m{display:none}
+/* photo archive: full grid on larger screens, button only on phones */
+.arch-more{display:none}
 @media (max-width:760px){
   .sky{height:auto;margin-top:28px;overflow:visible}
   .sky-scale{display:none}
@@ -154,7 +156,39 @@ input,select,textarea,button{font:inherit}
   .skm-b{position:relative;display:block}
   /* stacked portfolio sheets: no sticky overlap on small screens */
   .sheet{position:relative!important;top:auto!important}
-  #sheets{gap:28px}
+  /* phones: completed projects swipe sideways instead of stacking 6 screens tall */
+  #sheets{flex-direction:row!important;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #sheets::-webkit-scrollbar{display:none}
+  #sheets .sheet{flex:0 0 82%;min-height:0!important;scroll-snap-align:start;flex-direction:column;flex-wrap:nowrap!important}
+  #sheets .sheet>.zoom{flex:0 0 200px!important;min-height:200px!important;border-right:0!important;border-bottom:1.5px solid #1A1917}
+  #sheets .sheet>div:last-child{flex:1 1 auto!important}
+  #sheets .sheet .disp[style*="120px"]{font-size:56px!important}
+  #sheets .sheet .disp[style*="clamp(36px"]{font-size:26px!important;margin-top:4px!important}
+  #sheets .sheet .ser{font-size:17px!important}
+  #sheets .sheet div[style*="padding:30px 28px"]{padding:16px 18px!important}
+  /* phones: build-stage photos are a normal swipe row, not a long pinned scroll */
+  .hs{height:auto!important;padding:70px 0}
+  .hs-pin{position:static!important;height:auto!important;padding:0!important}
+  .hs .track{transform:none!important;animation:none!important;width:auto!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-right:24px;scrollbar-width:none}
+  .hs .track::-webkit-scrollbar{display:none}
+  .hs figure{scroll-snap-align:start;flex-shrink:0}
+  .hs figure img{height:260px!important}
+  /* phones: upcoming projects and blog notes swipe sideways too */
+  #upcoming,#feed{display:flex!important;gap:14px!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+  #upcoming::-webkit-scrollbar,#feed::-webkit-scrollbar{display:none}
+  #upcoming>*,#feed>*{flex:0 0 82%;min-width:0;scroll-snap-align:start}
+  /* project page on phones: rows swipe sideways, archive shows a preview */
+  .swipe{display:flex!important;gap:12px!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+  .swipe::-webkit-scrollbar{display:none}
+  .swipe>*{flex:0 0 80%;min-width:0;scroll-snap-align:start}
+  .swipe .built{height:240px!important}
+  .arch{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important}
+  .arch>a:nth-child(n+13){display:none!important}
+  .arch-more{display:inline-flex;margin-top:18px}
+  #project .compare,#project div[style*="height:640px"]{height:380px!important}
+  /* phones: tighter section spacing */
+  [style*="padding-top:100px"],[style*="padding-top:110px"],[style*="padding-top:120px"],[style*="padding-top:130px"],[style*="padding-top:140px"]{padding-top:72px!important}
+  [style*="padding-bottom:100px"],[style*="padding-bottom:110px"],[style*="padding-bottom:120px"],[style*="padding-bottom:130px"],[style*="padding-bottom:140px"]{padding-bottom:72px!important}
   /* top strip: just the contact links */
   .nav-top>span:first-child{display:none}
   .brand img{height:56px}

@@ -460,7 +460,7 @@
 
     var units = p.units ? '<section class="bp" style="color:#1A1917"><div class="wrap" style="padding-top:100px;padding-bottom:100px">' +
       '<h2 class="disp" style="margin:0 0 36px;font-size:clamp(48px,5vw,72px)">What’s inside<span class="ser" style="font-weight:400">.</span></h2>' +
-      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px">' +
+      '<div class="swipe" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px">' +
       map(p.units, function (u) { return '<div class="rv" style="background:#FAF8F3;border:1.5px solid #1A1917;padding:26px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><div class="disp" style="font-size:34px">' + u.label + '</div>' + (u.count ? '<span class="tag" style="color:#B4502C">' + u.count + '</span>' : '') + '</div><p style="margin:14px 0 0;color:#5E5950;line-height:1.55">' + u.body + '</p></div>'; }) +
       '</div>' + (p.unitsNote ? '<p class="mono" style="margin:16px 0 0;font-size:10px;color:#6B665C">' + p.unitsNote + '</p>' : '') +
       (p.plans ? '<figure style="margin:48px 0 0"><a href="' + p.plans + '" target="_blank" rel="noopener" style="display:block;border:2px solid #1A1917;background:#FAF8F3"><img src="' + p.plans + '" alt="' + p.name + ' typical floor plans and specifications" loading="lazy" style="display:block;width:100%"></a><figcaption class="mono" style="margin-top:10px;font-size:10px;color:#6B665C">' + (p.plansCap || 'Typical floor plans · from the project brochure') + ' · click to enlarge</figcaption></figure>' : '') +
@@ -472,13 +472,13 @@
 
     var build = p.build ? '<section class="wrap" style="padding-top:110px;padding-bottom:110px">' +
       '<h2 class="disp rv" style="margin:0 0 40px;font-size:clamp(48px,6vw,96px)">' + (p.status === 'done' ? 'From plot to keys' : 'Progress so far') + '<span class="ser" style="font-weight:400">, frame by frame.</span></h2>' +
-      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px">' +
+      '<div class="swipe" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px">' +
       map(p.build, function (s) { return '<figure class="rv" style="margin:0"><div class="zoom built" style="border:1.5px solid #1A1917;height:320px;position:relative"><img src="' + s.src + '" alt="' + s.title + '" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div><figcaption style="margin-top:14px"><span class="mono" style="color:#B4502C;font-size:11px">' + s.no + '</span><div style="font-weight:700;font-size:22px;margin-top:4px">' + s.title + '</div><div style="color:#6B665C;margin-top:4px;line-height:1.5">' + s.body + '</div></figcaption></figure>'; }) +
       '</div></section>' : '';
 
     var gallery = p.gallery ? '<section style="background:#1A1917;color:#FAF8F3"><div class="wrap" style="padding-top:100px;padding-bottom:100px">' +
       '<h2 class="disp" style="margin:0 0 36px;font-size:clamp(44px,5vw,80px)">' + (p.status === 'done' ? 'As built<span class="ser" style="font-weight:400;color:#F5C42C">, as lived in.</span>' : 'On site<span class="ser" style="font-weight:400;color:#F5C42C">, as it rises.</span>') + '</h2>' +
-      '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px">' +
+      '<div class="swipe" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px">' +
       map(p.gallery, function (g) { return '<figure class="rv" style="margin:0;background:#FAF8F3;padding:10px 10px 14px;color:#1A1917"><div class="zoom" style="position:relative;aspect-ratio:4/3"><img src="' + g.src + '" alt="' + g.cap + '" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div><figcaption class="mono" style="margin-top:10px;font-size:10px">' + g.cap + '</figcaption></figure>'; }) +
       '</div></div></section>' : '';
 
@@ -498,12 +498,12 @@
     var archive = all.length ? '<section id="all-photos" class="wrap" style="padding-top:100px;padding-bottom:100px">' +
       '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin:0 0 30px"><h2 class="disp" style="margin:0;font-size:clamp(44px,5vw,80px)">Every photo<span class="ser" style="font-weight:400">, unedited.</span></h2>' +
       '<span class="mono" style="color:#6B665C">' + all.length + ' photos · from the site archive · tap to enlarge</span></div>' +
-      '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">' +
+      '<div class="arch" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">' +
       map(all, function (ph, i) {
         return '<a href="' + dir + ph[0] + '.jpg" data-lb="' + i + '" style="position:relative;display:block;aspect-ratio:1;border:1px solid rgba(26,25,23,.3);overflow:hidden;background:#EFEBE3">' +
           '<img src="' + dir + 't/' + ph[0] + '.jpg" alt="' + p.name + (ph[1] ? ' — artist’s impression' : ' — photo ' + (i + 1)) + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">' +
           (ph[1] ? '<span class="mono" style="position:absolute;left:6px;bottom:6px;background:#1A1917;color:#FAF8F3;padding:3px 6px;font-size:9px">Impression</span>' : '') + '</a>';
-      }) + '</div></section>' : '';
+      }) + '</div><a href="' + dir + all[0][0] + '.jpg" data-lb="0" class="btn btn-n arch-more">See all ' + all.length + ' photos →</a></section>' : '';
 
     html($('#project'),
       '<div class="wrap" style="padding-top:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">' +
@@ -690,7 +690,7 @@
       if (tape) tape.style.transform = 'scaleY(' + Math.max(.02, max > 0 ? y / max : 0) + ')';
       if (planet) planet.style.transform = 'rotate(' + (-6 * Math.min(1, y / 1000)) + 'deg)';
       if (para) para.style.transform = 'translateY(' + (-120 * Math.min(1, y / 900)) + 'px)';
-      if (hs && track) {
+      if (hs && track && innerWidth > 760) {
         var r = hs.getBoundingClientRect(), pin = hs.firstElementChild.offsetHeight;
         var p = Math.min(1, Math.max(0, -r.top / (r.height - pin)));
         var dist = track.scrollWidth - hs.clientWidth;
