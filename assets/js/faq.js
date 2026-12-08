@@ -87,7 +87,7 @@
     },
     work: {
       q: 'Can I see your completed work?',
-      a: p('Yes. Leena Apartments, Peter Paul Enclave, Damien Residency, Damien Apartments, Pearl and Shursti Villa are completed. <a href="contact.html">Ask us to arrange a visit.</a>')
+      a: p('Yes. Leena Apartments, Peter Paul Enclave, Damien Residency, Damien Apartments, Pearl and Shursti Villa are completed. <a href="contact">Ask us to arrange a visit.</a>')
     }
   };
 

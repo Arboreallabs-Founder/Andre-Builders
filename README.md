@@ -2,6 +2,7 @@
 
 Static site: design from the Claude Design canvas "Andre Builders — Website & Brand Guidelines", content from `BRAND INTRODUCTION.docx`.
 No build step: open `index.html`, or serve the folder (`python -m http.server`) and deploy it to any static host.
+Links use clean URLs (`/about`, `/project?p=leena`, no `.html`). GitHub Pages, Netlify and Cloudflare Pages serve these as is; Vercel uses `vercel.json` (`cleanUrls`).
 
 ```
 index.html      Home: skyline of the 6 completed (photo cut-outs, assets/img/sky/) + 2 under-construction projects, two verticals, completed work, Leena build story, upcoming, who-are-you, custom-bungalow steps

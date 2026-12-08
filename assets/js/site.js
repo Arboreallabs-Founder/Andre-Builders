@@ -22,7 +22,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var html = function (el, s) { if (el) el.innerHTML = s; };
   var map = function (arr, fn) { return (arr || []).map(fn).join(''); };
-  var href = function (p) { return 'project.html?p=' + p.id; };
+  var href = function (p) { return 'project?p=' + p.id; };
   var byId = function (id) { return PROJECTS.filter(function (p) { return p.id === id; })[0]; };
   var st = function (p) { return STATUS[p.status]; };
   var mapSrc = function (q) { return 'https://maps.google.com/maps?q=' + encodeURIComponent(q) + '&z=15&output=embed'; };
@@ -52,15 +52,15 @@
 
   /* ------------------------------------------------------------ COMPONENTS */
   function nav(active) {
-    var items = [['about', 'Our story', 'about.html'], ['projects', 'Projects', 'projects.html'], ['services', 'Services', 'services.html'], ['blog', 'Blog', 'blog.html']];
+    var items = [['about', 'Our story', 'about'], ['projects', 'Projects', 'projects'], ['services', 'Services', 'services'], ['blog', 'Blog', 'blog']];
     return '' +
       '<header class="nav">' +
         '<nav aria-label="Main" class="wrap nav-main">' +
-          '<a class="brand" href="index.html" aria-label="André Builders home"><img src="' + IMG + 'logo.png" alt="André Builders — the keys to your home" width="900" height="331"></a>' +
+          '<a class="brand" href="./" aria-label="André Builders home"><img src="' + IMG + 'logo.png" alt="André Builders — the keys to your home" width="900" height="331"></a>' +
           '<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu <span aria-hidden="true">≡</span></button>' +
           '<div class="nav-links" id="nav-links">' +
             map(items, function (i) { return '<a class="nl" href="' + i[2] + '"' + (i[0] === active ? ' aria-current="page"' : '') + '>' + i[1] + '</a>'; }) +
-            '<a class="btn btn-y" href="contact.html"' + (active === 'contact' ? ' aria-current="page"' : '') + '>Enquire →</a>' +
+            '<a class="btn btn-y" href="contact"' + (active === 'contact' ? ' aria-current="page"' : '') + '>Enquire →</a>' +
           '</div>' +
         '</nav>' +
       '</header>';
@@ -72,13 +72,13 @@
         '<div class="wrap" style="padding-top:90px;padding-bottom:36px">' +
           '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px">' +
             '<h2 class="disp" style="margin:0;font-size:clamp(56px,8vw,132px);max-width:980px">Let\'s build <span class="ser" style="font-weight:400;color:#F5C42C">yours</span> next.</h2>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-y" href="' + C.whatsapp + '">WhatsApp André</a><a class="btn btn-o" href="contact.html" style="color:#FAF8F3">Send an enquiry</a></div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-y" href="' + C.whatsapp + '">WhatsApp André</a><a class="btn btn-o" href="contact" style="color:#FAF8F3">Send an enquiry</a></div>' +
           '</div>' +
           '<div class="tick" style="margin:64px 0 40px;color:#FAF8F3"></div>' +
           '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:32px;font-size:15px">' +
             '<div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start"><span style="background:#FAF8F3;padding:10px 14px;display:inline-block"><img src="' + IMG + 'logo.png" alt="André Builders logo" style="height:64px;width:auto;display:block"></span><span class="ser" style="font-size:20px;line-height:1.2">Building confidence.<br>Creating value.<br>Homes for generations.</span></div>' +
-            '<div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#F5C42C">Site map</span><a class="fl" href="about.html">Our story</a><a class="fl" href="projects.html">Projects</a><a class="fl" href="services.html">Services</a><a class="fl" href="blog.html">Blog</a></div>' +
-            '<div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#F5C42C">Build with us</span><a class="fl" href="services.html#development">Buy a home</a><a class="fl" href="services.html#custom-homes">Build on your plot</a><a class="fl" href="services.html#nri">For NRIs &amp; overseas Goans</a></div>' +
+            '<div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#F5C42C">Site map</span><a class="fl" href="about">Our story</a><a class="fl" href="projects">Projects</a><a class="fl" href="services">Services</a><a class="fl" href="blog">Blog</a></div>' +
+            '<div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#F5C42C">Build with us</span><a class="fl" href="services#development">Buy a home</a><a class="fl" href="services#custom-homes">Build on your plot</a><a class="fl" href="services#nri">For NRIs &amp; overseas Goans</a></div>' +
             '<div style="display:flex;flex-direction:column;gap:10px"><span class="mono" style="color:#F5C42C">Office</span><span>' + C.address.join('<br>') + '</span><a class="fl" href="tel:' + C.tel + '">' + C.phone + '</a>' + map(C.emails, function (e) { return '<a class="fl" href="mailto:' + e + '">' + e + '</a>'; }) + '<a class="fl" href="' + C.whatsapp + '">WhatsApp</a><a class="fl" href="' + C.instagram + '">Instagram</a></div>' +
           '</div>' +
           '<div class="mono" style="margin-top:56px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:11px;opacity:.7"><span>© ' + new Date().getFullYear() + ' André Builders</span><span>Real estate development &amp; custom homes · Vasco da Gama, Goa</span></div>' +
@@ -319,11 +319,11 @@
 
     /* Who are you */
     var WHO = [
-      { label: 'NRI / overseas Goan', say: 'I live abroad. I want a home in Goa — for retirement, for my parents, or to come back to.', reply: 'Your main concern is a dependable local company that communicates professionally while you’re overseas. That’s the job: agreed scope, clear quotations and regular progress updates.', cta: 'Plan from abroad', href: 'services.html#nri' },
-      { label: 'Investor / HNI', say: 'I want a residential property in Goa, and I want to make a considered decision — not the cheapest one.', reply: 'Start with what we’ve already delivered and what’s coming next. We’ll give you the facts — location, configuration, specifications, approvals — not promises about appreciation.', cta: 'See the projects', href: 'projects.html' },
-      { label: 'Family / second home', say: 'We want a private space in Goa for holidays now — and maybe to move here later.', reply: 'Look at our apartments in Vasco, Chicalim and Quelossim, and the Camurlim bungalows if you want independent living with field views.', cta: 'Browse homes', href: 'projects.html' },
-      { label: 'Retiring to Goa', say: 'I’m planning to retire here. I want a peaceful, comfortable home that won’t be a maintenance headache.', reply: 'Practical layouts, accessibility and reliability matter most. Tell us what you need and we’ll show you what fits — or build it.', cta: 'Talk to André Builders', href: 'contact.html?as=retire' },
-      { label: 'I own a plot', say: 'I have land in Goa but no time to manage architects, contractors and site visits.', reply: 'We coordinate the design, approvals and construction, with scope, specifications, timelines and payment milestones agreed in writing up front.', cta: 'Build on my plot', href: 'services.html#custom-homes' }
+      { label: 'NRI / overseas Goan', say: 'I live abroad. I want a home in Goa — for retirement, for my parents, or to come back to.', reply: 'Your main concern is a dependable local company that communicates professionally while you’re overseas. That’s the job: agreed scope, clear quotations and regular progress updates.', cta: 'Plan from abroad', href: 'services#nri' },
+      { label: 'Investor / HNI', say: 'I want a residential property in Goa, and I want to make a considered decision — not the cheapest one.', reply: 'Start with what we’ve already delivered and what’s coming next. We’ll give you the facts — location, configuration, specifications, approvals — not promises about appreciation.', cta: 'See the projects', href: 'projects' },
+      { label: 'Family / second home', say: 'We want a private space in Goa for holidays now — and maybe to move here later.', reply: 'Look at our apartments in Vasco, Chicalim and Quelossim, and the Camurlim bungalows if you want independent living with field views.', cta: 'Browse homes', href: 'projects' },
+      { label: 'Retiring to Goa', say: 'I’m planning to retire here. I want a peaceful, comfortable home that won’t be a maintenance headache.', reply: 'Practical layouts, accessibility and reliability matter most. Tell us what you need and we’ll show you what fits — or build it.', cta: 'Talk to André Builders', href: 'contact?as=retire' },
+      { label: 'I own a plot', say: 'I have land in Goa but no time to manage architects, contractors and site visits.', reply: 'We coordinate the design, approvals and construction, with scope, specifications, timelines and payment milestones agreed in writing up front.', cta: 'Build on my plot', href: 'services#custom-homes' }
     ];
     var who = 0;
     function drawWho() {
@@ -351,7 +351,7 @@
 
     /* Feed */
     html($('#feed'), map([POSTS[0], POSTS[1], POSTS[2], POSTS[4]], function (p) {
-      return '<a class="lift rv" href="blog.html" style="display:block;text-decoration:none;color:#1A1917;border:1.5px solid #1A1917;background:#FAF8F3"><img src="' + p.img + '" alt="' + p.title + '" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block;border-bottom:1.5px solid #1A1917"><div style="padding:16px 18px 20px"><div class="mono" style="font-size:10px;color:#B4502C">' + p.cat + '</div><div style="margin-top:8px;font-weight:700;font-size:18px;line-height:1.25">' + p.title + '</div></div></a>';
+      return '<a class="lift rv" href="blog" style="display:block;text-decoration:none;color:#1A1917;border:1.5px solid #1A1917;background:#FAF8F3"><img src="' + p.img + '" alt="' + p.title + '" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block;border-bottom:1.5px solid #1A1917"><div style="padding:16px 18px 20px"><div class="mono" style="font-size:10px;color:#B4502C">' + p.cat + '</div><div style="margin-top:8px;font-weight:700;font-size:18px;line-height:1.25">' + p.title + '</div></div></a>';
     }));
   }
 
@@ -426,9 +426,9 @@
     document.title = p.name + ' — André Builders, Goa';
     var md = $('meta[name="description"]'); if (md) md.setAttribute('content', p.name + ', ' + p.loc + ', Goa. ' + p.about[0]);
 
-    var ctaHref = 'contact.html?as=' + (p.status === 'soon' ? 'buyer' : 'buyer') + '&project=' + p.id;
+    var ctaHref = 'contact?as=' + (p.status === 'soon' ? 'buyer' : 'buyer') + '&project=' + p.id;
     var cta = p.vertical !== 'dev' ? 'Build something like this →' : (p.status === 'soon' ? 'Register for launch →' : (p.status === 'live' ? 'Enquire about this project →' : 'Enquire about resale →'));
-    if (p.vertical !== 'dev') ctaHref = 'contact.html?as=plot';
+    if (p.vertical !== 'dev') ctaHref = 'contact?as=plot';
 
     var now = p.status === 'done' ? 'Built' : (p.status === 'live' ? 'On site now' : 'The site today');
     var hero;
@@ -507,7 +507,7 @@
 
     html($('#project'),
       '<div class="wrap" style="padding-top:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">' +
-        '<a href="projects.html" class="mono" style="margin-right:14px;text-decoration:none">← All projects</a>' +
+        '<a href="projects" class="mono" style="margin-right:14px;text-decoration:none">← All projects</a>' +
         map(PROJECTS, function (d) {
           var on = d.id === p.id;
           return '<a href="' + href(d) + '"' + (on ? ' aria-current="page"' : '') + ' style="display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1.5px solid #1A1917;text-decoration:none;font:700 13px \'Instrument Sans\',sans-serif;background:' + (on ? '#1A1917' : 'transparent') + ';color:' + (on ? '#F5C42C' : '#1A1917') + '">' + d.no + '</a>';
@@ -567,17 +567,17 @@
         head: 'We identify land, evaluate its potential and develop residential projects — premium and semi-luxury apartments planned around location, layout and everyday living.',
         items: ['Identification and evaluation of land parcels', 'Development feasibility and project planning', 'Residential apartment development', 'Design and architectural coordination', 'Statutory approval and documentation coordination', 'Construction and project execution', 'Marketing, sale, customer coordination and handover'],
         note: 'We communicate facts — location, configuration, specifications, approvals and construction progress — not promises about returns or appreciation.',
-        cta: 'See our projects', href: 'projects.html' },
+        cta: 'See our projects', href: 'projects' },
       { id: 'custom-homes', no: '02', title: 'Custom bungalows', who: 'families with a plot', img: IMG + 'shursti/street.jpg', alt: 'Shursti Villa, a bungalow built by André Builders for a client',
         head: 'Your land. Your vision. Our commitment to building it. We coordinate the many people and decisions a home needs, so you can focus on what you want built.',
         items: ['Custom bungalow construction on client-owned plots', 'Luxury and semi-luxury homes', 'Design, architectural, planning and construction coordination', 'Civil and structural construction', 'Plumbing and electrical coordination', 'Interior and finishing coordination, as agreed in scope', 'Site supervision, progress communication and handover'],
         note: 'Scope, responsibilities, specifications, timelines and payment milestones are defined for each project, in writing.',
-        cta: 'Build on my plot', href: 'contact.html?as=plot' },
+        cta: 'Build on my plot', href: 'contact?as=plot' },
       { id: 'nri', no: '03', title: 'Building from abroad', who: 'NRIs & overseas Goans', img: L + 'build-04-laterite.jpg', alt: 'Laterite walls rising at Leena Apartments',
         head: 'Returning to Goa, a retirement home, a home for your parents or an asset for your family — with a dependable local team that communicates while you’re overseas.',
         items: ['Apartments in our developments', 'Custom homes on land you own or have inherited', 'Clear quotations and documented project scope', 'Agreed payment milestones', 'Regular progress communication', 'A relationship that continues after handover'],
         note: 'Many of our customers can’t visit the site every day. That’s the case we plan around.',
-        cta: 'Plan from abroad', href: 'contact.html?as=nri' }
+        cta: 'Plan from abroad', href: 'contact?as=nri' }
     ];
     var hashIdx = SVC.map(function (s) { return '#' + s.id; }).indexOf(location.hash);
     var open = hashIdx > -1 ? hashIdx : 0;
