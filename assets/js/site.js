@@ -52,7 +52,7 @@
 
   /* ------------------------------------------------------------ COMPONENTS */
   function nav(active) {
-    var items = [['about', 'Our story', 'about.html'], ['projects', 'Projects', 'projects.html'], ['services', 'Services', 'services.html'], ['blog', 'Blog', 'blog.html'], ['contact', 'Contact', 'contact.html']];
+    var items = [['about', 'Our story', 'about.html'], ['projects', 'Projects', 'projects.html'], ['services', 'Services', 'services.html'], ['blog', 'Blog', 'blog.html']];
     return '' +
       '<header class="nav">' +
         '<nav aria-label="Main" class="wrap nav-main">' +
@@ -60,7 +60,7 @@
           '<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu <span aria-hidden="true">≡</span></button>' +
           '<div class="nav-links" id="nav-links">' +
             map(items, function (i) { return '<a class="nl" href="' + i[2] + '"' + (i[0] === active ? ' aria-current="page"' : '') + '>' + i[1] + '</a>'; }) +
-            '<a class="btn btn-y" href="contact.html">Enquire →</a>' +
+            '<a class="btn btn-y" href="contact.html"' + (active === 'contact' ? ' aria-current="page"' : '') + '>Enquire →</a>' +
           '</div>' +
         '</nav>' +
       '</header>';
@@ -164,14 +164,61 @@
           '<span aria-hidden="true" style="position:absolute;right:0;top:0;bottom:0;width:28%;background-color:' + b.side + ';background-image:' + face + 'repeating-linear-gradient(90deg,transparent 0 6px,' + b.glass + ' 6px 14px,transparent 14px 20px);border:' + b.edge + '"></span>') +
         '</a></div>';
     });
-    var greens = [['#5E7A45', '#4C6638'], ['#6E8A4E', '#55703C'], ['#557040', '#43592F']];
-    var trees = '', k = 0;
+    /* Planting drawn once as SVG symbols, then placed around the curve */
+    var SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
+      '<symbol id="ab-tree" viewBox="0 0 60 64">' +
+        '<ellipse cx="30" cy="62" rx="19" ry="3" fill="rgba(20,35,10,.28)"/>' +
+        '<path d="M27 63 L28 42 L22 34 L24 33 L29 39 L30 30 L32 30 L32 39 L37 33 L39 34 L33 42 L34 63 Z" fill="#5A4330"/>' +
+        '<path d="M31 63 L32 42 L34 63 Z" fill="#3E2E20"/>' +
+        '<circle cx="18" cy="35" r="11" fill="#3B5A29"/><circle cx="43" cy="35" r="12" fill="#3B5A29"/><circle cx="30" cy="31" r="17" fill="#3F602C"/>' +
+        '<circle cx="21" cy="30" r="10" fill="#507A37"/><circle cx="39" cy="29" r="11" fill="#507A37"/><circle cx="30" cy="21" r="12" fill="#5A8640"/>' +
+        '<circle cx="24" cy="19" r="7" fill="#74A04E"/><circle cx="36" cy="16" r="5" fill="#74A04E"/><circle cx="15" cy="28" r="4" fill="#6C9748"/><circle cx="41" cy="25" r="5" fill="#6C9748"/>' +
+        '<circle cx="22" cy="16" r="2.5" fill="#97C268"/><circle cx="34" cy="13" r="2" fill="#97C268"/><circle cx="27" cy="24" r="1.6" fill="#97C268"/><circle cx="44" cy="30" r="1.8" fill="#8BB75F"/>' +
+      '</symbol>' +
+      '<symbol id="ab-palm" viewBox="0 0 60 90">' +
+        '<ellipse cx="30" cy="88" rx="14" ry="2.5" fill="rgba(20,35,10,.25)"/>' +
+        '<path d="M28 89 Q26 60 33 27 L36 27 Q30 60 32 89 Z" fill="#7B6249"/>' +
+        '<path d="M28.5 80 h3.4 M28.3 70 h3.6 M28.6 60 h3.6 M29.4 50 h3.6 M30.6 40 h3.6 M32 32 h3.4" stroke="#5E4A36" stroke-width="1.2"/>' +
+        '<path d="M34 26 Q18 14 3 27 Q19 20 34 29 Z" fill="#4C7632"/><path d="M34 26 Q50 13 59 28 Q48 20 35 29 Z" fill="#4C7632"/>' +
+        '<path d="M34 25 Q24 4 9 8 Q24 10 33 28 Z" fill="#5E8B3D"/><path d="M35 25 Q46 3 55 10 Q44 10 36 28 Z" fill="#5E8B3D"/>' +
+        '<path d="M34 25 Q34 6 40 1 Q37 10 36 27 Z" fill="#6E9C48"/><path d="M34 27 Q20 28 10 42 Q22 31 34 30 Z" fill="#40682B"/><path d="M35 27 Q49 29 55 43 Q46 32 35 30 Z" fill="#40682B"/>' +
+        '<circle cx="33" cy="29" r="2.2" fill="#6B4F2A"/><circle cx="36" cy="29.5" r="2.2" fill="#7E5E33"/><circle cx="34.5" cy="31.5" r="2" fill="#5E4424"/>' +
+      '</symbol>' +
+      '<symbol id="ab-bush" viewBox="0 0 40 24">' +
+        '<ellipse cx="20" cy="23" rx="17" ry="2" fill="rgba(20,35,10,.25)"/>' +
+        '<circle cx="10" cy="16" r="8" fill="#3F602C"/><circle cx="29" cy="16" r="8" fill="#3F602C"/><circle cx="20" cy="12" r="10" fill="#4C7434"/>' +
+        '<circle cx="15" cy="9" r="5" fill="#6A9646"/><circle cx="26" cy="8" r="4" fill="#6A9646"/><circle cx="8" cy="13" r="3" fill="#5E8A3F"/>' +
+      '</symbol>' +
+      '<symbol id="ab-bloom" viewBox="0 0 40 24">' +
+        '<use href="#ab-bush"/>' +
+        '<g fill="#D9458A"><circle cx="9" cy="11" r="2"/><circle cx="16" cy="6" r="2.2"/><circle cx="24" cy="10" r="2"/><circle cx="31" cy="13" r="2.1"/><circle cx="20" cy="15" r="1.8"/></g>' +
+        '<g fill="#F27DB3"><circle cx="13" cy="13" r="1.4"/><circle cx="27" cy="6" r="1.5"/><circle cx="34" cy="17" r="1.3"/><circle cx="6" cy="17" r="1.3"/></g>' +
+      '</symbol>' +
+      '<symbol id="ab-tuft" viewBox="0 0 14 10">' +
+        '<path d="M2 10 Q3 4 1 1 M5 10 Q5 3 7 0 M8 10 Q9 5 12 2 M10 10 Q11 6 13 5 M4 10 Q3 6 4 4" stroke="#4C7234" stroke-width="1.3" fill="none" stroke-linecap="round"/>' +
+        '<path d="M6 10 Q6 5 5 3 M9 10 Q8 6 9 4" stroke="#7FAA55" stroke-width="1" fill="none" stroke-linecap="round"/>' +
+      '</symbol>' +
+    '</defs></svg>';
+    var plant = function (ang, r, sym, w, h, z) {
+      return '<div aria-hidden="true" style="position:absolute;left:0;top:0;width:0;height:0;transform:rotate(' + ang.toFixed(2) + 'deg);z-index:' + z + '">' +
+        '<svg viewBox="' + ({ 'ab-tree': '0 0 60 64', 'ab-palm': '0 0 60 90', 'ab-tuft': '0 0 14 10' }[sym] || '0 0 40 24') + '" style="position:absolute;left:-' + (w / 2) + 'px;bottom:' + r + 'px;width:' + w + 'px;height:' + h + 'px;overflow:visible"><use href="#' + sym + '"/></svg></div>';
+    };
+    var trees = SPRITE, k = 0;
+    /* grass tufts along the lawn edge */
+    for (var g = -36; g <= 36; g += 0.55) trees += plant(g, 1490 - (k++ % 3), 'ab-tuft', 12 + (k % 4) * 2, 9 + (k % 3) * 2, 3);
+    /* trees on the edge: shade trees, coconut palms and flowering bushes */
+    k = 0;
     for (var a = -33; a <= 33; a += 3.25) {
-      var sz = 30 + ((k * 37) % 5) * 6, g = greens[k % 3];
-      trees += '<div aria-hidden="true" style="position:absolute;left:0;top:0;width:0;height:0;transform:rotate(' + (a + ((k * 13) % 7) * 0.12).toFixed(2) + 'deg);z-index:3">' +
-        '<svg viewBox="0 0 60 60" style="position:absolute;left:-' + sz / 2 + 'px;bottom:1488px;width:' + sz + 'px;height:' + sz + 'px;overflow:visible"><rect x="28" y="38" width="4" height="22" fill="#4A3B2A"/><circle cx="30" cy="28" r="16" fill="' + g[0] + '"/><circle cx="18" cy="34" r="11" fill="' + g[1] + '"/><circle cx="42" cy="34" r="12" fill="' + g[1] + '"/><circle cx="30" cy="18" r="10" fill="' + g[0] + '"/></svg></div>';
+      var ang = a + ((k * 13) % 7) * 0.12, kind = [0, 1, 0, 2, 0, 1, 3][k % 7];
+      if (kind === 1) { var ph = 86 + ((k * 7) % 4) * 8; trees += plant(ang, 1487, 'ab-palm', ph * 0.66, ph, 3); }
+      else if (kind >= 2) { var bw = 42 + (k % 3) * 6; trees += plant(ang, 1488, kind === 2 ? 'ab-bloom' : 'ab-bush', bw, bw * 0.6, 3); }
+      else { var sz = 46 + ((k * 37) % 5) * 6; trees += plant(ang, 1487, 'ab-tree', sz, sz * 1.07, 3); }
       k++;
     }
+    /* scattered planting further down the lawn, clear of the sign */
+    [[-22, 1450, 'ab-bloom', 44], [-18, 1400, 'ab-bush', 38], [-15, 1470, 'ab-tree', 42], [-13.5, 1385, 'ab-bloom', 40], [-12, 1455, 'ab-bush', 32],
+     [12, 1455, 'ab-bush', 32], [13.5, 1388, 'ab-bloom', 40], [15, 1470, 'ab-tree', 42], [18, 1402, 'ab-bush', 38], [22, 1450, 'ab-bloom', 44]]
+      .forEach(function (d) { trees += plant(d[0], d[1], d[2], d[3], d[2] === 'ab-tree' ? d[3] * 1.07 : d[3] * 0.6, 3); });
     planet.insertAdjacentHTML('beforeend', towers + trees);
 
     /* Phones: the same buildings as a swipeable row standing on the ground */
